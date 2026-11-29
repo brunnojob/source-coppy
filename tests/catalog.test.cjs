@@ -17,3 +17,15 @@ test('modelos brasileiros apresentam composição por coleção, nicho e estilo'
  assert.match(page,/https:\/\/mpago\.la\/1iN25Xz/);
  assert.doesNotMatch(page,/donate\.stripe|buymeacoffee/i);
 });
+
+test('cada modelo tem uma combinação própria de capa e ordem real dos blocos',()=>{
+ const pages=run('templates.map(x=>templateHTML(x,{},"pt",false))');
+ const fingerprints=pages.map(html=>[
+  html.match(/<div class="hero ([^"]+)/)[1],
+  [...html.matchAll(/data-block="([^"]+)"/g)].map(match=>match[1]).join(',')
+ ].join(':'));
+ assert.equal(new Set(fingerprints).size,376);
+ const page=fs.readFileSync('index.html','utf8');
+ assert.equal((page.match(/R\$ 250/g)||[]).length,1);
+ assert.ok(page.indexOf('id="catalog"')<page.indexOf('id="oferta"'));
+});

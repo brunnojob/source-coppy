@@ -11,7 +11,7 @@
 [![GitHub Pages](https://img.shields.io/badge/site-GitHub_Pages-17201b?style=for-the-badge)](https://brunnojob.github.io/source-coppy/)
 [![Validar e publicar](https://github.com/brunnojob/source-coppy/actions/workflows/pages.yml/badge.svg)](https://github.com/brunnojob/source-coppy/actions/workflows/pages.yml)
 
-[**Abrir o estúdio**](https://brunnojob.github.io/source-coppy/) · [**Gestão de negócios**](https://brunnojob.github.io/source-coppy/operations.html) · [**Contratar criação + landing page + divulgação — R$ 250**](https://mpago.la/1iN25Xz)
+[**Abrir o estúdio**](https://brunnojob.github.io/source-coppy/) · [**Gestão de negócios**](https://brunnojob.github.io/source-coppy/operations.html)
 
 </div>
 
@@ -21,7 +21,7 @@
 
 Um construtor visual gratuito para brasileiros: escolha um dos **376 modelos**, edite textos e imagens, organize seções e páginas e exporte HTML ou um projeto multipágina em ZIP. O editor roda no GitHub Pages, sem cadastro e sem servidor obrigatório. Os dados locais do projeto ficam no navegador; exporte o JSON para backup editável.
 
-O serviço opcional de **R$ 250** cobre criação de site, landing page e divulgação. O pagamento é feito pelo [link do Mercado Pago](https://mpago.la/1iN25Xz). A confirmação ocorre na conta do vendedor, que entra em contato com o comprador após a aprovação. O site estático não processa pagamentos nem libera recursos automaticamente.
+Use **Montar meu site** para gerar um projeto editável a partir do tipo de negócio, objetivo, contato, estilo e cor. O estúdio oferece os temas Claro, Fosco e Dark.
 
 ## Ferramentas gratuitas
 
@@ -45,7 +45,7 @@ A gestão com usuários e dados compartilhados exige o backend Python/Docker e h
 | Caixa local | 64 | Café, moda, pet shop, floricultura, livraria |
 | **Total** | **376** | **47 nichos com oito composições cada** |
 
-Os modelos combinam composições editoriais, imagens, conteúdo, cores, silhuetas e seções por nicho e categoria. Cada projeto continua personalizável. As bases SaaS e de caixa são demonstrações locais; sistemas completos requerem implementação adicional.
+Os modelos combinam composições editoriais, imagens, conteúdo, cores, silhuetas e seções por nicho e categoria. Cada modelo tem uma combinação própria de capa e sequência de blocos. Cada projeto continua personalizável. As bases SaaS e de caixa são demonstrações locais; sistemas completos requerem implementação adicional.
 
 ## Executar localmente
 
@@ -72,3 +72,7 @@ Issues e pull requests são bem-vindos. Inclua uma descrição do problema, pass
 ## Licença
 
 [MIT](LICENSE). O editor e os modelos são gratuitos; o preço de R$ 250 refere-se somente ao serviço profissional opcional.
+
+## Serviço opcional
+
+O serviço opcional de **R$ 250** cobre criação de site, landing page e divulgação. O pagamento é feito pelo [link do Mercado Pago](https://mpago.la/1iN25Xz). A confirmação ocorre na conta do vendedor, que entra em contato com o comprador após a aprovação. O site estático não processa pagamentos nem libera recursos automaticamente.
