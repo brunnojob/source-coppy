@@ -16,7 +16,7 @@
 body[data-theme="dim"]{--bg:#323530;--surface:#3b4039;--surface2:#484d44;--ink:#f1f2e9;--muted:#c1c6b9;--line:#62695d;--accent:#c9d9a7;--shadow:none}
 #oferta{scroll-margin-top:110px}.offer-price p a{background:none;padding:0}.offer-price{min-width:0}.offer-price>a{display:block}
 @media(max-width:1180px){.brief{margin-inline:24px}}@media(max-width:700px){.brief{grid-template-columns:1fr;gap:14px;padding:20px}.brief form{grid-template-columns:1fr;gap:8px}.brief button{grid-column:1;margin-top:10px}}
-</style><link rel="stylesheet" href="css/editor.css?v=2.1"></head>
+</style><link rel="stylesheet" href="css/editor.css?v=5"></head>
 <body data-theme="light">
 <header class="topbar"><nav class="nav"><a class="brand" href="#top"><img src="logo.svg" alt=""><span>bsystem's</span></a><div class="navlinks"><a href="#catalog" data-i="catalog">Biblioteca de modelos</a><a href="https://github.com/brunnojob/source-coppy" target="_blank" rel="noreferrer" data-i="source">Código-fonte</a><button class="pill" id="projectsBtn" data-i="myProjects">Meus projetos</button><a href="operations.html" data-i="business">Gestão</a><button class="pill" id="toolsBtn" data-i="tools">Ferramentas grátis</button><a href="#oferta">Contribua mais</a></div><div class="controls"><span class="locale-label">PT-BR</span><select class="select" id="theme" aria-label="Tema do estúdio"><option value="light" >Claro</option><option value="dim" >Fosco</option><option value="dark" >Dark</option></select></div></nav></header>
 <main id="top"><section class="hero"><div><div class="eyebrow"><span class="dot"></span><span data-i="eyebrow">ESTÚDIO GRATUITO DE SITES</span></div><h1>Seu site começa<br><span>com uma ideia.</span></h1><p>Editor gratuito, sem cadastro. Responda algumas perguntas para gerar seu site ou escolha um modelo da biblioteca. Ajuste tudo no editor e exporte em HTML ou ZIP.</p><div class="hero-actions"><a href="#criar" class="primary">Montar meu site</a><a href="#catalog" class="secondary">Explorar modelos</a><a href="https://github.com/brunnojob/source-coppy" target="_blank" rel="noreferrer" class="secondary" data-i="viewGithub">Ver no GitHub</a><button class="secondary" id="heroProjects" data-i="myProjects">Meus projetos</button><a class="secondary" href="operations.html" data-i="business">Gestão</a></div></div><div class="hero-art"><img src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1200&q=85" alt="Equipe planejando um projeto digital"><div class="art-bottom"><div><strong data-i="artTitle">Seu ponto de partida.</strong><br><small data-i="artSub">376 conceitos prontos para explorar</small></div><div class="art-tags"><i>WEB</i><i>LANDING</i><i>SAAS</i></div></div></div></section>
@@ -28,7 +28,13 @@ body[data-theme="dim"]{--bg:#323530;--surface:#3b4039;--surface2:#484d44;--ink:#
     <label for="briefBusiness">Qual é seu tipo de negócio?</label><select id="briefBusiness" required></select>
     <label for="briefName">Como se chama seu negócio?</label><input id="briefName" required maxlength="100" placeholder="Ex.: Café Aurora">
     <label for="briefGoal">O que o visitante deve fazer?</label><select id="briefGoal"><option value="contact">Entrar em contato</option><option value="quote">Pedir um orçamento</option><option value="booking">Agendar um horário</option><option value="info">Pedir mais informações</option></select>
-    <label for="briefEmail">Qual e-mail recebe esse contato?</label><input id="briefEmail" type="email" maxlength="150" required>
+    <p class="brief-contact-note" id="briefContactHelp">Informe seu WhatsApp ou e-mail comercial. Se preencher os dois, o WhatsApp será o contato principal. Esses dados ficarão públicos no site.</p>
+    <label for="briefWhatsapp">WhatsApp com DDD</label>
+    <input id="briefWhatsapp" type="tel" autocomplete="tel" maxlength="32" placeholder="(11) 98765-4321" aria-describedby="briefContactHelp">
+    <label for="briefMessage" hidden>Mensagem inicial no WhatsApp</label>
+    <textarea id="briefMessage" maxlength="500" rows="2" hidden></textarea>
+    <label for="briefEmail">E-mail de contato</label>
+    <input id="briefEmail" type="email" autocomplete="email" maxlength="200" placeholder="voce@empresa.com.br" aria-describedby="briefContactHelp">
     <label for="briefStyle">Que estilo você prefere?</label><select id="briefStyle"></select>
     <label for="briefColor">Qual é a cor principal?</label><input id="briefColor" type="color" value="#286c57">
     <label for="briefDescription">O que você oferece? (opcional)</label><textarea id="briefDescription" maxlength="600" rows="3" placeholder="Ex.: Cafés especiais e brunch artesanal em Recife."></textarea>
@@ -38,6 +44,41 @@ body[data-theme="dim"]{--bg:#323530;--surface:#3b4039;--surface2:#484d44;--ink:#
 <section class="offer" id="oferta" aria-labelledby="offerTitle"><div><h2 id="offerTitle">Prefere contratar a criação?</h2><p>Site, landing page e divulgação. Após confirmar o pagamento, entro em contato por e-mail para combinar os detalhes.</p></div><div class="offer-price"><a href="https://mpago.la/1iN25Xz" target="_blank" rel="noopener noreferrer">Contratar por R$ 250 no Mercado Pago</a><p><a href="mailto:contato@brunnodev.store">contato@brunnodev.store</a></p></div></section>
 </main>
 <footer class="footer"><div class="foot-inner"><span>© <span id="year"></span> bsystem's · <span data-i="footer">Código aberto, feito para quem cria.</span></span><span><a href="https://github.com/brunnojob/source-coppy" target="_blank" rel="noreferrer">GitHub</a> · MIT License</span></div></footer>
-<div class="modal" id="previewModal" role="dialog" aria-modal="true" aria-label="Prévia do modelo"><div class="modal-box"><div class="modal-head"><strong id="previewName">Prévia do modelo</strong><span class="spacer"></span><select id="viewport" aria-label="Largura da prévia"><option value="100%">Computador</option><option value="768px">Tablet</option><option value="390px">Celular</option></select><button id="copyHtml">Copiar HTML</button><a id="downloadHtml" download="bsystems-template.html">Baixar HTML</a><button class="close" data-close="previewModal" aria-label="Fechar">×</button></div><div class="workspace"><aside class="editor" id="editor"></aside><div class="canvas"><iframe sandbox="allow-scripts allow-forms allow-popups allow-popups-to-escape-sandbox" id="previewFrame" title="Full template preview"></iframe></div></div></div></div>
+<div class="modal" id="previewModal" role="dialog" aria-modal="true" aria-label="Prévia do modelo" data-view="preview" tabindex="-1">
+  <div class="modal-box">
+    <div class="modal-head">
+      <strong id="previewName">Prévia do modelo</strong>
+      <select id="viewport" aria-label="Largura da prévia">
+        <option value="100%">Computador</option><option value="768px">Tablet</option><option value="390px">Celular</option>
+      </select>
+      <button class="close" data-close="previewModal" aria-label="Fechar">×</button>
+    </div>
+    <div class="mobile-views" role="group" aria-label="Modo do editor">
+      <button data-view-target="edit" aria-controls="editor" aria-pressed="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5 4 4M4 20l4-1L21 6l-4-4L4 15z"/></svg>Editar
+      </button>
+      <button data-view-target="preview" aria-controls="previewCanvas" aria-pressed="true">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>Prévia
+      </button>
+      <button data-view-target="export" aria-controls="exportOptions" aria-pressed="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M3 16v5h18v-5"/></svg>Exportar
+      </button>
+    </div>
+    <div id="exportOptions" role="group" aria-label="Opções de exportação">
+      <h2 class="mobile-only">Exportar projeto</h2>
+      <p class="mobile-only">Baixe todas as páginas e os arquivos necessários para publicar seu site.</p>
+      <button id="exportSite">Baixar site ZIP</button>
+      <p class="mobile-only">Para usar apenas a página atual, baixe o arquivo ou copie o código.</p>
+      <a id="downloadHtml" download="bsystems-template.html">Baixar HTML</a>
+      <button id="copyHtml">Copiar HTML</button>
+      <p class="mobile-only">Guarde uma cópia editável para importar neste ou em outro dispositivo.</p>
+      <button class="mobile-only" id="mobileBackup">Exportar projeto JSON</button>
+    </div>
+    <div class="workspace">
+      <aside class="editor" id="editor" aria-label="Editar página"></aside>
+      <div class="canvas" id="previewCanvas"><iframe sandbox="allow-scripts allow-forms allow-popups allow-popups-to-escape-sandbox" id="previewFrame" title="Prévia do site"></iframe></div>
+    </div>
+  </div>
+</div>
 <div class="modal" id="toolsModal" role="dialog" aria-modal="true" aria-label="Ferramentas grátis"><div class="modal-box tools-box"><div class="modal-head"><strong data-i="tools">Ferramentas grátis</strong><span class="spacer"></span><button class="close" data-close="toolsModal" aria-label="Fechar">×</button></div><div id="toolsContent"></div></div></div><div class="toast" id="toast"></div>
-<div class="project-library" id="projectLibrary" hidden></div><script src="js/project.js?v=4"></script><script src="js/api.js?v=2.1"></script><script src="js/catalog.js?v=4"></script><script src="js/templates.js?v=4"></script><script src="js/studio.js?v=4"></script><script src="js/editor.js?v=4"></script></body></html>
+<div class="project-library" id="projectLibrary" hidden></div><script src="js/project.js?v=5"></script><script src="js/api.js?v=2.1"></script><script src="js/catalog.js?v=4"></script><script src="js/templates.js?v=5"></script><script src="js/studio.js?v=5"></script><script src="js/editor.js?v=5"></script></body></html>

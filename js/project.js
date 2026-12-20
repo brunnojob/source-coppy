@@ -9,7 +9,19 @@ function imageURL(v){if(typeof v!=='string'||v.length>6500000)return '';if(/^dat
 function slug(v){return text(v,60).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'page'}
 function normalizeBlock(b){if(!b||!types.includes(b.type))throw Error('Invalid block type');return {id:text(b.id,80).replace(/[^a-zA-Z0-9-]/g,'')||uid(),type:b.type,hidden:!!b.hidden,title:text(b.title,200),text:text(b.text,4000),image:imageURL(b.image),alt:text(b.alt,200),items:Array.isArray(b.items)?b.items.slice(0,12).map(i=>({title:text(i.title,200),text:text(i.text,2000),image:imageURL(i.image),alt:text(i.alt,200)})):[]}}
 function defaultBlocks(x){return (x.sectionOrder || ['hero',...(['pos','saas'].includes(x.cat)?['business']:[]),...orders[x.styleIndex],'contact']).map(type=>({id:type,type,hidden:false,title:'',text:'',image:'',alt:'',items:[]}))}
-function options(raw={}){const o={};for(const k of ['brand','headline','description','email','cta','imageAlt','seoTitle'])if(typeof raw[k]==='string')o[k]=text(raw[k],k==='description'?600:200);if(/^#[a-f\d]{6}$/i.test(raw.accent))o.accent=raw.accent;o.image=imageURL(raw.image);o.imagePosition=Math.min(100,Math.max(0,Number(raw.imagePosition)||50));if(['sans','serif','mono'].includes(raw.font))o.font=raw.font;return o}
+function options(raw={}) {
+ const o={};
+ const limits={brand:200, headline:200, description:600, email:200, cta:200,
+  imageAlt:200, seoTitle:200, whatsapp:32, whatsappMessage:500};
+ for(const [key,max] of Object.entries(limits)) {
+  if(typeof raw[key]==='string')o[key]=text(raw[key],max);
+ }
+ if(/^#[a-f\d]{6}$/i.test(raw.accent))o.accent=raw.accent;
+ o.image=imageURL(raw.image);
+ o.imagePosition=Math.min(100,Math.max(0,Number(raw.imagePosition)||50));
+ if(['sans','serif','mono'].includes(raw.font))o.font=raw.font;
+ return o;
+}
 function create(x,language='pt'){return {version:2,id:uid(),name:language==='pt'?x.ptName:x.name,language,pages:[{id:uid(),name:language==='pt'?'Início':'Home',slug:'index',templateId:x.id,options:{},blocks:defaultBlocks(x)}],updatedAt:new Date().toISOString()}}
 function validate(value,catalog){if(!value||value.version!==2||!Array.isArray(value.pages)||!value.pages.length||value.pages.length>30)throw Error('Invalid project');const seen=new Set(),ids=new Set();const pages=value.pages.map((p,i)=>{const template=catalog.find(x=>x.id===p.templateId);if(!template||!Array.isArray(p.blocks)||p.blocks.length>40)throw Error('Invalid page');const pageSlug=i===0?'index':slug(p.slug);if(['operations','404'].includes(pageSlug)||seen.has(pageSlug))throw Error('Duplicate or reserved page address');seen.add(pageSlug);const id=text(p.id,80).replace(/[^a-zA-Z0-9-]/g,'')||uid();if(ids.has(id))throw Error('Duplicate page ID');ids.add(id);const blockIds=new Set();const blocks=p.blocks.map(normalizeBlock);for(const b of blocks){if(blockIds.has(b.id))throw Error('Duplicate block ID');blockIds.add(b.id)}return {id,name:text(p.name,100)||pageSlug,slug:pageSlug,templateId:template.id,options:options(p.options),blocks}});return {version:2,id:text(value.id,80).replace(/[^a-zA-Z0-9-]/g,'')||uid(),name:text(value.name,120)||'Website',language:value.language==='pt'?'pt':'en',updatedAt:new Date().toISOString(),pages}}
 function addPage(project,x,name){if(project.pages.length>=30)throw Error('Maximum 30 pages');const base=slug(name),used=new Set(project.pages.map(p=>p.slug));let s=base,n=2;while(used.has(s)||['operations','index','404'].includes(s))s=base+'-'+n++;const p={id:uid(),name:text(name,100)||s,slug:s,templateId:x.id,options:{...project.pages[0].options},blocks:defaultBlocks(x)};project.pages.push(p);return p}

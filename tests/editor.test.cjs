@@ -29,3 +29,107 @@ test('briefing cria um novo projeto editável com nicho, estilo, cor e contato',
  assert.deepEqual(s.errors,[]);
  s.dom.window.close();
 });
+
+test('catálogo não inventa um destinatário e a exportação inclui a última edição',async t=>{
+ const s=studio(),{w,blobs,downloads}=s;
+ t.after(()=>w.close());
+ await s.run('openPreview(templates[0])');
+ const email=w.document.querySelector('[data-option="email"]');
+ const htmlLink=w.document.querySelector('#downloadHtml');
+ assert.equal(email.value,'');
+ assert.doesNotMatch(await blobs.get(htmlLink.getAttribute('href')).text(),/mailto:|hello@example.com|brunnodev.store|wa\.me\//);
+ await s.run('exportSite()');
+ const zip=await blobs.get(downloads[0].url).arrayBuffer();
+ assert.doesNotMatch(Buffer.from(zip).toString(),/mailto:|hello@example.com|brunnodev.store/);
+ input(w,'[data-option=email]','loja+site@example.org');
+ // A click before the debounced preview must not download the previous HTML.
+ htmlLink.onclick(new w.Event('click'));
+ assert.match(await blobs.get(htmlLink.getAttribute('href')).text(),/href="mailto:loja\+site@example\.org"/);
+ input(w,'[data-option=email]','');
+ await w.document.querySelector('#copyHtml').onclick();
+ assert.doesNotMatch(w.copied,/mailto:|brunnodev.store/);
+ assert.deepEqual(s.errors,[]);
+});
+
+test('briefing aceita só WhatsApp e mantém a mensagem editada ao trocar o objetivo',async t=>{
+ const s=studio(),{w}=s;
+ t.after(()=>w.close());
+ const q=selector=>w.document.querySelector(selector);
+ input(w,'#briefName','Café do Pátio');
+ q('#siteBrief button').click();
+ assert.ok(q('#briefWhatsapp').validationMessage);
+ assert.equal(s.run('project'),null);
+ input(w,'#briefWhatsapp','123');
+ q('#siteBrief button').click();
+ assert.match(q('#briefWhatsapp').validationMessage,/DDD/);
+ input(w,'#briefWhatsapp','+55 (81) 98765-4321');
+ input(w,'#briefGoal','booking','change');
+ assert.match(q('#briefMessage').value,/agendar/);
+ const custom='Olá! Café & pão + suco? 🍊 #1';
+ input(w,'#briefMessage',custom);
+ input(w,'#briefGoal','quote','change');
+ assert.equal(q('#briefMessage').value,custom);
+ q('#siteBrief button').click();
+ await tick();
+ assert.equal((await s.run('projectList()')).length,1);
+ const url='https://wa.me/5581987654321?text='+encodeURIComponent(custom);
+ const html=s.run('pageHTML(project,currentPage())');
+ assert.ok(html.includes('href="'+url+'" target="_blank" rel="noopener noreferrer"'));
+ assert.doesNotMatch(html,/mailto:/);
+ assert.equal(q('[data-option=whatsappMessage]').value,custom);
+ const restored=s.run('BSProject.validate(JSON.parse(JSON.stringify(project)),templates)');
+ assert.equal(restored.pages[0].options.whatsappMessage,custom);
+ assert.equal(restored.pages[0].options.whatsapp,'+55 (81) 98765-4321');
+ assert.deepEqual(s.errors,[]);
+});
+
+test('modos móveis compartilham o rascunho e preservam os dois canais no ZIP',async t=>{
+ const s=studio(),{w,blobs,downloads}=s;
+ t.after(()=>w.close());
+ await s.run('openPreview(templates[0])');
+ const q=selector=>w.document.querySelector(selector);
+ const switchTo=view=>{
+  const button=q('[data-view-target='+view+']');
+  button.click();
+  assert.equal(button.getAttribute('aria-pressed'),'true');
+  assert.equal(q('#previewModal').dataset.view,view);
+  assert.equal(w.document.querySelectorAll('[data-view-target][aria-pressed=true]').length,1);
+ };
+ switchTo('edit');
+ input(w,'[data-option=email]','oi@example.org');
+ input(w,'[data-option=whatsapp]','(55) 91234-5678');
+ input(w,'[data-option=whatsappMessage]','Café?');
+ switchTo('preview');
+ const url='https://wa.me/5555912345678?text=Caf%C3%A9%3F';
+ assert.ok(q('#previewFrame').srcdoc.includes(url));
+ assert.match(q('#previewFrame').srcdoc,/mailto:oi@example.org/);
+ switchTo('export');
+ await s.run('exportSite()');
+ const zip=Buffer.from(await blobs.get(downloads[0].url).arrayBuffer());
+ assert.ok(zip.includes(Buffer.from(url)));
+ assert.ok(zip.includes(Buffer.from('mailto:oi@example.org')));
+ switchTo('edit');
+ input(w,'[data-option=whatsapp]','');
+ switchTo('preview');
+ assert.doesNotMatch(q('#previewFrame').srcdoc,/wa\.me\//);
+ assert.match(q('#previewFrame').srcdoc,/mailto:oi@example.org/);
+ assert.deepEqual(s.errors,[]);
+});
+
+test('um contato inválido em outra página interrompe o ZIP e mostra o campo',async t=>{
+ const s=studio(),{w}=s;
+ t.after(()=>w.close());
+ await s.run('openPreview(templates[0])');
+ const q=selector=>w.document.querySelector(selector);
+ q('#addPage').click();
+ input(w,'[data-option=email]','incorreto');
+ input(w,'#pageSelector',s.run('project.pages[0].id'),'change');
+ q('[data-view-target=export]').click();
+ await s.run('exportSite()');
+ assert.equal(s.downloads.length,0);
+ assert.equal(q('#previewModal').dataset.view,'edit');
+ assert.equal(q('[data-option=email]').value,'incorreto');
+ assert.equal(q('[data-option=email]').getAttribute('aria-invalid'),'true');
+ assert.equal(q('#contactPanel').open,true);
+ assert.deepEqual(s.errors,[]);
+});

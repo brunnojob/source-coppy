@@ -27,13 +27,25 @@ Use **Montar meu site** para gerar um projeto editável a partir do tipo de neg�
 
 - Visualização real dos modelos em telas de computador, tablet e celular.
 - Editor de páginas com duplicação, reordenação, blocos de texto, galeria e chamadas para ação.
-- Ajuste de identidade: cores, tipografia, título, texto, imagem de capa, descrição para buscadores e e-mail de contato.
+- Ajuste de identidade: cores, tipografia, título, texto, imagem de capa, descrição para buscadores, e-mail e WhatsApp.
 - Upload de PNG, JPEG e WebP de até 5 MB, com redimensionamento e incorporação no HTML exportado.
 - Projetos salvos localmente; importação e exportação de JSON; HTML individual e ZIP multipágina.
 - Ferramentas de contagem de palavras, contraste de cores e criação de endereços amigáveis.
 - Painel de gestão opcional para clientes, tarefas, estoque e caixa, conectado a uma API própria hospedada por você.
 
 A gestão com usuários e dados compartilhados exige o backend Python/Docker e hospedagem separada. O exemplo de PDV registra vendas no navegador; não cobra, emite nota fiscal ou valida pagamentos.
+
+## Contato por WhatsApp e e-mail
+
+Em **Montar meu site**, informe um número brasileiro com DDD, um e-mail comercial ou ambos. O WhatsApp aceita números com ou sem +55. O objetivo escolhido sugere uma mensagem que você pode editar ou apagar. O link abre a conversa em `wa.me` e o visitante decide se envia a mensagem. Pedidos de agendamento precisam de confirmação do negócio.
+
+Em **Contato da página**, você pode alterar os dados de cada página. Com os dois canais ativos, os botões principais abrem o WhatsApp e a seção de contato também oferece e-mail. Um modelo aberto pela biblioteca começa sem destinatário. Se deixar os dois campos vazios, a página sai sem botões de contato. Confira os dados antes de publicar, pois eles ficam públicos no HTML.
+
+Se você já publicou um site com uma versão anterior, revise o contato e exporte e publique os arquivos novamente para aplicar a correção do destinatário.
+
+## Editor no celular
+
+Use **Editar** para ajustar conteúdo, páginas e contato. Toque em **Prévia** para conferir o site e em **Exportar** para baixar o ZIP completo, salvar ou copiar o HTML da página atual ou fazer backup em JSON. Para continuar a edição em outro dispositivo, importe o JSON.
 
 ## Modelos
 

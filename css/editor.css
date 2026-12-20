@@ -1,1 +1,194 @@
-.editor{width:330px}.editor summary{cursor:pointer;font-weight:800;font-size:12px;padding:13px 0}.editor details{border-top:1px solid var(--line);padding-bottom:13px}.editor button{border:1px solid var(--line);background:var(--surface2);color:var(--ink);padding:8px;border-radius:8px;font:700 11px 'DM Sans',sans-serif}.editor button:disabled{opacity:.35;cursor:default}.editor select{max-width:100%}.editor .primary{background:var(--accent);color:var(--accent-ink);width:100%}.editor-toolbar{display:flex;gap:5px;position:sticky;top:-20px;background:var(--surface);padding:8px 0;z-index:1}.editor label{margin-bottom:12px}.editor .editor-image{width:100%;max-height:130px;object-fit:cover;border-radius:8px;margin-bottom:8px}.editor-actions{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0}.editor-actions select{flex:1;min-width:100px;margin:0}.block-list{list-style:none;padding:0;margin:0}.block-list li{display:flex;align-items:center;justify-content:space-between;padding:5px;border:1px solid var(--line);border-radius:8px;margin:5px 0;gap:5px;cursor:grab}.block-list li.selected{border-color:var(--ink);background:var(--surface2)}.block-list .block-select{flex:1;text-align:left;border:0;background:transparent;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.block-list li.is-hidden{opacity:.45}.block-list li span{display:flex;gap:3px}.block-fields{padding:12px;background:var(--bg);border-radius:10px;margin-top:15px}.block-fields strong{display:block;margin:0 0 15px;font-size:12px}.editor .file-button{font-size:11px;padding:9px;border:1px solid var(--line);border-radius:8px;cursor:pointer}.file-button input{max-width:200px;padding:5px;font-size:10px}.gallery-item{border-bottom:1px solid var(--line);padding:12px 0}.project-library{position:fixed;z-index:60;inset:10vh max(16px,calc((100vw - 750px)/2));padding:24px;border:1px solid var(--line);border-radius:18px;box-shadow:0 25px 100px #0005;background:var(--surface);color:var(--ink);overflow:auto}.project-library[hidden]{display:none}.library-head{display:flex;justify-content:space-between;gap:20px}.project-library article{display:flex;align-items:center;justify-content:space-between;gap:20px;border-top:1px solid var(--line);padding:16px 0}.project-library p{font-size:12px;color:var(--muted)}.project-library button{padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--surface2);color:var(--ink)}@media(max-width:700px){.editor{width:100%;height:34vh;display:block;padding:12px}.editor-toolbar{top:-12px}.canvas{min-height:30vh}.modal-box{height:96vh}.navlinks #projectsBtn{white-space:nowrap}}
+.editor{width:330px}
+.editor summary{cursor:pointer;font-weight:800;font-size:12px;padding:13px 0}
+.editor details{border-top:1px solid var(--line);padding-bottom:13px}
+.editor button{border:1px solid var(--line);background:var(--surface2);color:var(--ink);padding:8px;border-radius:8px;font:700 11px 'DM Sans',sans-serif}
+.editor button:disabled{opacity:.35;cursor:default}
+.editor select{max-width:100%}
+.editor .primary{background:var(--accent);color:var(--accent-ink);width:100%}
+.editor-toolbar{display:flex;gap:5px;position:sticky;top:-20px;background:var(--surface);padding:8px 0;z-index:1}
+.editor label{margin-bottom:12px}
+.editor .editor-image{width:100%;max-height:130px;object-fit:cover;border-radius:8px;margin-bottom:8px}
+.editor-actions{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0}
+.editor-actions select{flex:1;min-width:100px;margin:0}
+.block-list{list-style:none;padding:0;margin:0}
+.block-list li{display:flex;align-items:center;justify-content:space-between;padding:5px;border:1px solid var(--line);border-radius:8px;margin:5px 0;gap:5px;cursor:grab}
+.block-list li.selected{border-color:var(--ink);background:var(--surface2)}
+.block-list .block-select{flex:1;text-align:left;border:0;background:transparent;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.block-list li.is-hidden{opacity:.45}
+.block-list li span{display:flex;gap:3px}
+.block-fields{padding:12px;background:var(--bg);border-radius:10px;margin-top:15px}
+.block-fields strong{display:block;margin:0 0 15px;font-size:12px}
+.editor .file-button{font-size:11px;padding:9px;border:1px solid var(--line);border-radius:8px;cursor:pointer}
+.file-button input{max-width:200px;padding:5px;font-size:10px}
+.gallery-item{border-bottom:1px solid var(--line);padding:12px 0}
+.project-library{position:fixed;z-index:60;inset:10vh max(16px,calc((100vw - 750px)/2));padding:24px;border:1px solid var(--line);border-radius:18px;box-shadow:0 25px 100px #0005;background:var(--surface);color:var(--ink);overflow:auto}
+.project-library[hidden]{display:none}
+.library-head{display:flex;justify-content:space-between;gap:20px}
+.project-library article{display:flex;align-items:center;justify-content:space-between;gap:20px;border-top:1px solid var(--line);padding:16px 0}
+.project-library p{font-size:12px;color:var(--muted)}
+.project-library button{padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--surface2);color:var(--ink)}
+
+/* Contact fields and guidance */
+.brief .brief-contact-note {
+ grid-column: 1/-1;
+ max-width: none;
+ margin: 6px 0 0;
+ padding-top: 14px;
+ border-top: 1px solid var(--line);
+ font-size: 14px;
+ line-height: 1.5;
+ color: var(--ink);
+}
+#siteBrief [hidden], .editor [hidden] { display: none }
+#contactHint { color: var(--ink); margin: 0 0 16px; line-height: 1.45 }
+#contactHint.contact-error { color: #ae3030 }
+body:not([data-theme="light"]) #contactHint.contact-error { color: #ffa7a7 }
+#contactPanel [aria-invalid="true"] { border-color: #d34949 }
+#contactPanel textarea { min-height: 64px }
+.editor input, .editor textarea, .editor select { min-width: 0 }
+.editor-toolbar { gap: 6px; z-index: 2 }
+.editor-toolbar button { flex: 1; white-space: nowrap }
+.editor-toolbar #showProjects { flex: 1.4 }
+.editor #projectStatus { margin: 6px 0 14px }
+.editor .block-select, .project-library article > div { min-width: 0 }
+.project-library { overflow-wrap: anywhere }
+
+/* One set of export actions, in the header on large screens and in a full mobile pane. */
+#previewModal:focus { outline: none }
+#previewModal .modal-box {
+ display: grid;
+ grid-template-columns: minmax(0,1fr) auto auto auto;
+ grid-template-rows: auto minmax(0,1fr);
+ grid-template-areas: "name size export close" "work work work work";
+ align-items: center;
+ column-gap: 10px;
+}
+#previewModal .modal-head { display: contents }
+#previewName {
+ grid-area: name;
+ max-width: none;
+ overflow: hidden;
+ text-overflow: ellipsis;
+ white-space: nowrap;
+ padding-left: 18px;
+}
+#viewport { grid-area: size; max-width: 140px; font: 600 13px 'DM Sans', sans-serif }
+#previewModal .close { grid-area: close; margin: 10px 14px 10px 0; width: 38px; height: 38px; font-size: 22px }
+#previewModal .workspace { grid-area: work; align-self: stretch; border-top: 1px solid var(--line); min-width: 0 }
+#exportOptions { grid-area: export; display: flex; align-items: center; gap: 8px }
+#exportOptions :is(a,button) {
+ border: 1px solid var(--line);
+ background: var(--surface);
+ color: var(--ink);
+ padding: 10px 14px;
+ border-radius: 10px;
+ font: 700 12px 'DM Sans', sans-serif;
+ text-decoration: none;
+ text-align: center;
+}
+#exportOptions #exportSite { background: var(--accent); color: var(--accent-ink); border-color: transparent }
+#exportOptions :is(a,button):hover { border-color: var(--ink) }
+.mobile-views, .mobile-only { display: none }
+
+@media (max-width: 820px), (max-height: 500px) and (max-width: 1024px) {
+ #previewModal { padding: 0; overscroll-behavior: contain }
+ #previewModal .modal-box {
+  width: 100%;
+  height: 100%;
+  height: 100dvh;
+  grid-template-columns: minmax(0,1fr) auto;
+  grid-template-rows: auto auto minmax(0,1fr);
+  grid-template-areas: "name close" "views views" "work work";
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  border-radius: 0;
+ }
+ #previewName { padding-left: 16px; font-size: 15px }
+ #previewModal .close { width: 44px; height: 44px; margin: 4px 8px 4px 0; border: 0; font-size: 25px }
+ #viewport { display: none }
+ .mobile-views {
+  grid-area: views;
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 3px;
+  padding: 4px;
+  margin: 0 12px 10px;
+  border-radius: 14px;
+  background: var(--surface2);
+ }
+ .mobile-views button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 0 3px;
+  min-height: 44px;
+  border: none;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--ink);
+  font: 700 14px 'DM Sans', sans-serif;
+ }
+ .mobile-views svg { width: 17px; height: 17px; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; fill: none }
+ .mobile-views button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink) }
+ #previewModal .workspace { flex-direction: column }
+ #previewModal:not([data-view="edit"]) .editor,
+ #previewModal:not([data-view="preview"]) .canvas,
+ #previewModal[data-view="export"] .workspace,
+ #previewModal:not([data-view="export"]) #exportOptions { display: none }
+ #previewModal .canvas { padding: 0; min-height: 0 }
+ #previewModal .canvas iframe { width: 100% !important; transition: none }
+ #previewModal .editor {
+  width: 100%;
+  min-height: 0;
+  height: auto;
+  flex: 1;
+  display: block;
+  padding: 0 16px 28px;
+  border: none;
+  overscroll-behavior: contain;
+  scroll-padding-top: 66px;
+ }
+ .editor-toolbar { top: 0; padding: 10px 0; background: var(--surface); border-bottom: 1px solid var(--line) }
+ .editor button, .editor .file-button, .project-library button { min-height: 44px; font-size: 13px }
+ .editor .editor-toolbar button { padding: 6px 4px; font-size: clamp(12px,3.45vw,14px) }
+ .editor label, .editor p { font-size: 14px; line-height: 1.45 }
+ .editor summary { font-size: 16px; padding: 16px 0 }
+ .editor input, .editor textarea, .editor select, .brief :is(input,textarea,select) {
+  font-size: 16px;
+  font-weight: 400;
+  min-height: 46px;
+ }
+ .editor input[type="color"] { padding: 5px }
+ .editor input[type="file"] { font-size: 13px; max-width: 100% }
+ .editor .file-button { width: 100% }
+ .editor #pageSelector { margin: 0 0 16px }
+ .editor .editor-actions { gap: 8px }
+ .editor [data-move-block], #addBlock { min-width: 44px; font-size: 19px }
+ .editor .block-list li { cursor: default }
+ .editor .block-fields strong { font-size: 15px }
+ .mobile-only { display: block }
+ #exportOptions {
+  grid-area: work;
+  align-self: stretch;
+  display: block;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border-top: 1px solid var(--line);
+  padding: 20px;
+ }
+ #exportOptions > * { max-width: 500px; margin-inline: auto }
+ #exportOptions h2 { margin-top: 0; font-size: 23px; letter-spacing: -.04em }
+ #exportOptions p { margin-top: 22px; margin-bottom: 12px; font-size: 15px; line-height: 1.45 }
+ #exportOptions :is(button,a) { display: block; width: 100%; padding: 14px; margin-top: 8px; font-size: 15px }
+ .project-library { inset: 12px; padding: 16px; overscroll-behavior: contain }
+ .project-library article { gap: 8px }
+ .toast { width: max-content; max-width: calc(100% - 28px); text-align: center }
+}
+@media (max-width: 360px) {
+ .mobile-views button { font-size: 13px; gap: 4px }
+ .editor .editor-toolbar button { font-size: 11px }
+}
+@media (max-height: 500px) {
+ .mobile-views { padding: 2px; margin-bottom: 4px }
+ #previewModal .close { margin-block: 0 }
+}

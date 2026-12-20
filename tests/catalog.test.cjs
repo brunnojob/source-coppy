@@ -29,3 +29,22 @@ test('cada modelo tem uma combinação própria de capa e ordem real dos blocos'
  assert.equal((page.match(/R\$ 250/g)||[]).length,1);
  assert.ok(page.indexOf('id="catalog"')<page.indexOf('id="oferta"'));
 });
+
+test('contatos inválidos ou ausentes não geram links externos',()=>{
+ for(const options of [
+  {},{email:'invalido',whatsapp:'11 9876'},
+  {email:'oi@example.org?cc=outro',whatsapp:'+55 (11) 98765-4321&text=outro'},
+  {email:'a@b.com\r\nc@example.org',whatsapp:'123456789012345'},
+  {email:'pessoa@example.org,segundo@example.org',whatsapp:'javascript:11987654321'}
+ ]){
+  const html=run(`templateHTML(templates[0],${JSON.stringify(options)})`);
+  assert.doesNotMatch(html,/mailto:|wa\.me\/|brunnodev.store|hello@example.com/);
+ }
+});
+
+test('número com ou sem DDI e mensagem vazia geram o mesmo endereço em todas as coleções',()=>{
+ for(const value of ['(11) 3333-4444','551133334444','+55 (11) 3333-4444']){
+  const documents=run(`templates.map(x=>templateHTML(x,{whatsapp:${JSON.stringify(value)}}))`);
+  for(const html of documents)assert.match(html,/href="https:\/\/wa\.me\/551133334444"/);
+ }
+});
