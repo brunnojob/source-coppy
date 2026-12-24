@@ -48,3 +48,19 @@ test('número com ou sem DDI e mensagem vazia geram o mesmo endereço em todas a
   for(const html of documents)assert.match(html,/href="https:\/\/wa\.me\/551133334444"/);
  }
 });
+
+test('376 combinações visuais de capa e serviços sem depender de nomes ou fotos',()=>{
+ const designs=run('templates.map(x=>x.layout+composition(x,x.nicheIndex,x.styleIndex))');
+ assert.equal(new Set(designs).size,376);
+});
+test('os 40 ramos sugeridos usam suas próprias ofertas no HTML',()=>{
+ const sectors=run('Array.from(sectorOffers.keys())');
+ assert.equal(sectors.length,40);
+ for(const sector of sectors){
+  const html=run(`templateHTML(templates[0],{sector:${JSON.stringify(sector)},brand:"Exemplo"})`);
+  for(const service of run(`sectorOffers.get(${JSON.stringify(sector)})`)){
+   assert.ok(html.includes(service));
+  }
+  assert.doesNotMatch(html,/Corte de precisão/);
+ }
+});

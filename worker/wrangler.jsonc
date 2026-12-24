@@ -1,0 +1,14 @@
+{
+  "name": "bsystems-studio",
+  "main": "index.mjs",
+  "compatibility_date": "2025-09-01",
+  "workers_dev": true,
+  "vars": {
+    "SITE_ORIGIN": "https://brunnojob.github.io",
+    "GEMINI_MODEL": "gemini-3.5-flash-lite"
+  },
+  "ratelimits": [
+    { "name": "PER_IP", "namespace_id": "87101", "simple": { "limit": 4, "period": 60 } },
+    { "name": "PER_LOCATION", "namespace_id": "87102", "simple": { "limit": 20, "period": 60 } }
+  ]
+}

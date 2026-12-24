@@ -7,3 +7,7 @@ server/data/
 .env
 _site/
 node_modules/
+
+.wrangler/
+.dev.vars*
+.env.*

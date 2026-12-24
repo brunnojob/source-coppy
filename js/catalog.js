@@ -41,3 +41,47 @@ const categoryKeys=['websites','landing','saas','pos']; const templates=[];for(l
 for(let ci=0;ci<data.pos.length;ci++)for(let s=0;s<8;s++)templates.push(make('pos',data.pos[ci],styles[s],s,ci));
 function make(cat,d,st,s,ci){return{id:cat+'-'+String(ci*8+s+1).padStart(3,'0'),cat,nicheIndex:ci,name:d[0],ptName:d[1],photo:'https://images.unsplash.com/'+d[2]+'?auto=format&fit=crop&w=1000&q=82',headline:d[3],description:d[4],accent:st[1].trim(),font:st[2],layout:st[3],styleIndex:s,sectionOrder:sectionOrder(cat,ci,s)}}
 function headlinePT(x){return x.headlinePT||(x.cat==='pos'?['Sua cadeira. Seu negócio. Seu caixa.','Café de qualidade. Caixa sem complicação.','Estilo na loja. Clareza no caixa.','Do forno direto para o balcão.','Tudo para cada companhia.','Beleza até na hora de pagar.','Flores com carinho. Vendas simples.','Um novo capítulo para seu caixa.'][x.nicheIndex]:null)||({websites:['Um corte preciso. Um dia melhor.','Café bom. Um lugar para ficar.','Cuidado que deixa você tranquilo.','Encontre sua própria força.','Feito devagar. Compartilhado com gosto.','Orientação clara. Apoio de confiança.','Uma estadia com identidade.','Cuidado atento para cada companhia.','Um tempo só seu.','Espaços pensados para a vida real.','Vista uma história própria.','Flores que dizem o que importa.','Guarde a sensação, não só a imagem.'],landing:['Aprenda hoje algo que vai usar.','O dia a dia, feito melhor.','Abra espaço para recomeçar.','Ideias que merecem ser compartilhadas.','Um jeito mais leve de organizar.','Conversas que continuam na cabeça.','Pequenos passos abrem portas.','Faça sua próxima marca ser lembrada.','Um dia que queremos compartilhar.','Encontre um ritmo melhor para morar.','Uma boa ideia para sua caixa de entrada.','Construa uma rotina que combina com você.','Um novo som para ficar.'],saas:['Cada cliente, no contexto certo.','Transforme números em próximos passos.','Receba sem o trabalho repetitivo.','Atendimento que acompanha sua equipe.','Agende e recupere seu tempo.','Um espaço melhor para cuidar da equipe.','Saiba o que tem em estoque.','Deixe o próximo passo visível.','Envie e-mails que valem a leitura.','Um checkout mais simples.','Um lugar melhor para aprender.','Mais tempo para cuidar de pacientes.','Encontre um jeito claro de escrever.']})[x.cat][Math.floor((Number(x.id.split('-')[1])-1)/8)]}
+
+// Presets for the open-ended business field. Keep saved template IDs stable.
+const sectorOffers = new Map([
+ ['Agricultura', ['Cultivo', 'Safras', 'Distribuição']],
+ ['Advocacia', ['Consultoria jurídica', 'Contratos', 'Acompanhamento processual']],
+ ['Alimentação', ['Cardápio', 'Encomendas', 'Entrega']],
+ ['Artesanato', ['Coleções', 'Peças sob medida', 'Oficinas']],
+ ['Automóveis', ['Revisão', 'Manutenção', 'Peças']],
+ ['Beleza', ['Cabelo', 'Maquiagem', 'Tratamentos']],
+ ['Construção civil', ['Obras', 'Reformas', 'Acabamentos']],
+ ['Contabilidade', ['Abertura de empresas', 'Folha de pagamento', 'Tributos']],
+ ['Consultoria', ['Diagnóstico', 'Plano de ação', 'Acompanhamento']],
+ ['Cursos', ['Turmas', 'Conteúdo', 'Inscrições']],
+ ['Design', ['Identidade visual', 'Embalagens', 'Design digital']],
+ ['Educação', ['Proposta pedagógica', 'Turmas', 'Matrículas']],
+ ['Engenharia', ['Projetos', 'Laudos técnicos', 'Supervisão de obras']],
+ ['Esportes', ['Treinos', 'Modalidades', 'Competições']],
+ ['Eventos', ['Planejamento', 'Decoração', 'Produção']],
+ ['Finanças', ['Planejamento', 'Fluxo de caixa', 'Análise de custos']],
+ ['Fotografia', ['Ensaios', 'Eventos', 'Álbuns']],
+ ['Hotelaria', ['Acomodações', 'Comodidades', 'Reservas']],
+ ['Imobiliária', ['Compra', 'Locação', 'Avaliação de imóveis']],
+ ['Indústria', ['Fabricação', 'Catálogo técnico', 'Fornecimento']],
+ ['Informática', ['Suporte técnico', 'Redes', 'Manutenção']],
+ ['Jardinagem', ['Paisagismo', 'Plantio', 'Poda']],
+ ['Limpeza', ['Residências', 'Empresas', 'Pós-obra']],
+ ['Logística', ['Coleta', 'Armazenagem', 'Distribuição']],
+ ['Marketing', ['Estratégia', 'Conteúdo', 'Campanhas']],
+ ['Moda', ['Coleções', 'Guia de tamanhos', 'Acessórios']],
+ ['Música', ['Lançamentos', 'Agenda de shows', 'Contratações']],
+ ['Odontologia', ['Avaliação', 'Prevenção', 'Tratamentos']],
+ ['ONG', ['Projetos sociais', 'Voluntariado', 'Parcerias']],
+ ['Pet shop', ['Banho e tosa', 'Alimentação', 'Acessórios']],
+ ['Psicologia', ['Acolhimento', 'Psicoterapia', 'Agendamento']],
+ ['Religião', ['Encontros', 'Grupos de estudo', 'Ação comunitária']],
+ ['Restaurante', ['Cardápio da casa', 'Reservas', 'Pedidos']],
+ ['Saúde', ['Consultas', 'Especialidades', 'Agendamentos']],
+ ['Seguros', ['Cotações', 'Coberturas', 'Renovações']],
+ ['Serviços domésticos', ['Faxina', 'Organização', 'Manutenção']],
+ ['Tecnologia', ['Desenvolvimento', 'Integrações', 'Suporte']],
+ ['Transporte', ['Rotas', 'Fretes', 'Entregas']],
+ ['Turismo', ['Destinos', 'Roteiros', 'Reservas']],
+ ['Varejo', ['Produtos', 'Novidades', 'Pedidos']]
+]);

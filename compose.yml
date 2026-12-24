@@ -6,6 +6,7 @@ services:
       - "127.0.0.1:9000:9000"
     environment:
       BS_DATABASE: /data/business.sqlite3
+      GeminiAPIKey: ${GeminiAPIKey:-}
       BS_CORS_ORIGINS: ${BS_CORS_ORIGINS:-https://brunnojob.github.io,http://localhost:8000,http://127.0.0.1:8000}
     volumes:
       - business-data:/data

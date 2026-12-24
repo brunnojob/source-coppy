@@ -88,3 +88,30 @@ Issues e pull requests são bem-vindos. Inclua uma descrição do problema, pass
 ## Serviço opcional
 
 O serviço opcional de **R$ 250** cobre criação de site, landing page e divulgação. O pagamento é feito pelo [link do Mercado Pago](https://mpago.la/1iN25Xz). A confirmação ocorre na conta do vendedor, que entra em contato com o comprador após a aprovação. O site estático não processa pagamentos nem libera recursos automaticamente.
+
+## Textos com Gemini
+
+No formulário de criação, selecione o ramo ou escolha “Outro ramo” em sites e landing pages. A sugestão é opcional e só substitui o título e a descrição após confirmação. Apenas ramo, objetivo e descrição vão ao Google. O editor funciona sem a API.
+
+Para desenvolvimento, disponibilize a variável de ambiente `GeminiAPIKey` no servidor e execute `.venv/bin/uvicorn server.app:app --host 127.0.0.1 --port 9000` junto do frontend local na porta 8000. O servidor precisa de acesso HTTPS a `generativelanguage.googleapis.com`. Nunca coloque a chave no HTML ou no GitHub Pages.
+
+Para produção, hospede a API com a variável secreta no servidor. Encaminhe `POST /studio/suggest` na mesma origem do site ou configure a variável pública de repositório `STUDIO_API_ORIGIN` com a origem HTTPS da API e execute o fluxo do Pages. Inclua a origem do site em `BS_CORS_ORIGINS`. O endpoint é público. Configure cotas no Google e limites no proxy antes de abrir o acesso. O limite local de quatro pedidos por IP e vinte no total por minuto vale por processo.
+
+### GitHub Pages com Cloudflare Workers
+
+O Worker em `worker/` atende apenas o assistente. A gestão empresarial continua dependendo da API Python. A publicação do Pages copia somente os arquivos públicos.
+
+1. Em um terminal com Node 22 ou superior e acesso à sua conta Cloudflare, entre na pasta do Worker e execute os comandos abaixo. Autorize o Wrangler no navegador. Se solicitado, escolha um subdomínio workers.dev.
+
+   ```sh
+   cd worker
+   npx wrangler@4.176.2 login
+   npx wrangler@4.176.2 deploy
+   npx wrangler@4.176.2 secret put GeminiAPIKey
+   ```
+
+2. Cole a chave somente no prompt protegido do último comando. O segredo do Codex não é transferido para o Cloudflare. Para atualizar o código, repita apenas o deploy. Confira se o modelo configurado em `wrangler.jsonc` está disponível na sua conta Google.
+3. Em GitHub → Settings → Secrets and variables → Actions → Variables, crie `STUDIO_API_ORIGIN` com a URL HTTPS exibida pelo deploy, por exemplo `https://bsystems-studio.seu-subdominio.workers.dev`, sem caminho. Com as mudanças em main, execute Actions → Validate and deploy Pages → Run workflow. Se usar domínio próprio, ajuste `SITE_ORIGIN` em `worker/wrangler.jsonc` para a origem exata do site, sem caminho nem barra final, e publique o Worker de novo.
+4. Abra o formulário no Pages, escolha um ramo e clique em **Sugerir textos com Gemini**. Verifique se a sugestão aparece e se o texto só muda após clicar em **Usar estes textos**.
+
+O Worker limita pedidos por minuto a quatro por IP e vinte por localização da rede Cloudflare. Esses limites são aproximados. CORS restringe navegadores, mas a API é pública. Configure cotas no projeto do Google antes de divulgar o site. O plano e o modelo escolhidos podem gerar custos.

@@ -133,3 +133,44 @@ test('um contato inválido em outra página interrompe o ZIP e mostra o campo',a
  assert.equal(q('#contactPanel').open,true);
  assert.deepEqual(s.errors,[]);
 });
+
+test('ramo livre e sugestão revisada sem enviar dados de contato', async t=>{
+ const s=studio(), {w}=s;
+ t.after(()=>w.close());
+ const q=id=>w.document.getElementById(id);
+ input(w,'#briefName','Ateliê Lua');
+ input(w,'#briefEmail','privado@example.org');
+ input(w,'#briefBusiness','custom','change');
+ input(w,'#sector','Cerâmica artística');
+ input(w,'#briefDescription','Técnicas tradicionais');
+ w.fetch=async (url,request)=>{
+  assert.equal(url,'/studio/suggest');
+  assert.deepEqual(Object.keys(JSON.parse(request.body)),['sector','goal','details']);
+  assert.doesNotMatch(request.body,/privado|Ateliê Lua/);
+  return {ok:true,json:async()=>({headline:'Barro & fogo',description:'Peças <autorais>'})};
+ };
+ await q('suggest').onclick();
+ assert.equal(q('briefDescription').value,'Técnicas tradicionais');
+ assert.equal(q('proposal').hidden,false);
+ q('acceptCopy').click();
+ q('siteBrief').querySelector('[type=submit]').click();
+ await tick();
+ const html=s.run('pageHTML(project,currentPage())');
+ assert.match(html,/Cerâmica artística/);
+ assert.match(html,/Barro &amp; fogo/);
+ assert.match(html,/Peças &lt;autorais&gt;/);
+ assert.doesNotMatch(html,/Barbearia|Corte de precisão/);
+});
+
+test('Pages usa a origem do Worker e mantém o formulário após limite de uso',async t=>{
+ const s=studio(), {w}=s;
+ t.after(()=>w.close());
+ w.document.querySelector('meta[name=studio-api]').content='https://studio.example.workers.dev';
+ let url;
+ w.fetch=async target=>{url=target; return {status:429}};
+ input(w,'#briefDescription','Texto original');
+ await w.document.getElementById('suggest').onclick();
+ assert.equal(url,'https://studio.example.workers.dev/studio/suggest');
+ assert.match(w.document.getElementById('aiStatus').textContent,/minuto/);
+ assert.equal(w.document.getElementById('briefDescription').value,'Texto original');
+});

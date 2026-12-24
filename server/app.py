@@ -12,6 +12,7 @@ from datetime import date, datetime, timezone
 from pathlib import Path
 from typing import Annotated, Literal
 
+from .assistant import router as assistant_router
 from fastapi import Depends, FastAPI, Header, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, ConfigDict, Field, StringConstraints, field_validator
@@ -111,6 +112,7 @@ class BodyLimitMiddleware:
         await self.app(scope, limited_receive, send)
 
 app = FastAPI(title="bsystem's Business API", version='2.0.0', docs_url='/docs')
+app.include_router(assistant_router)
 origins = [s.strip() for s in os.getenv('BS_CORS_ORIGINS', 'https://brunnojob.github.io,http://localhost:8000,http://127.0.0.1:8000').split(',') if s.strip()]
 if '*' in origins:
     raise RuntimeError('Use explicit CORS origins')

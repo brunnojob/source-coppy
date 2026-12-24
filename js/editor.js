@@ -248,10 +248,13 @@ function readBriefContact() {
  }
  return {email, whatsapp, whatsappMessage:whatsapp ? $('briefMessage').value.trim() : ''};
 }
+$('sectors').replaceChildren(...Array.from(sectorOffers.keys(), name => new Option(name, name)));
 function listBriefBusinesses() {
  const category = $('briefCategory').value;
  const businesses = templates.filter(item => item.cat === category && item.styleIndex === 0);
  $('briefBusiness').replaceChildren(...businesses.map(item => new Option(item.ptName, item.nicheIndex)));
+ if (['websites','landing'].includes(category)) $('briefBusiness').add(new Option('Outro ramo — digitar atividade', 'custom'));
+ updateSector();
 }
 $('briefStyle').replaceChildren(...styleNames.pt.map((name, index) => new Option(name, index)));
 $('briefCategory').addEventListener('change', listBriefBusinesses);
@@ -263,8 +266,11 @@ $('siteBrief').addEventListener('submit', async event => {
   $('briefName').focus();
   return;
  }
+ const sector = $('sector').hidden ? '' : $('sector').value.trim();
+ if (!$('sector').hidden && !sector) return $('sector').focus();
+ const niche = sector ? [...sector].reduce((sum,c)=>sum + c.codePointAt(0),0) % 13 : Number($('briefBusiness').value);
  const template = templates.find(item => item.cat === $('briefCategory').value &&
-  item.nicheIndex === Number($('briefBusiness').value) && item.styleIndex === Number($('briefStyle').value));
+  item.nicheIndex === niche && item.styleIndex === Number($('briefStyle').value));
  if (!template) return;
  const contact = readBriefContact();
  if (!contact) return;
@@ -272,7 +278,7 @@ $('siteBrief').addEventListener('submit', async event => {
  const generated = BSProject.create(template, 'pt');
  generated.name = name;
  generated.pages[0].options = BSProject.options({
-  brand: name, headline: headlinePT(template), cta: goal,
+  brand: name, sector, headline: $('briefHeadline').value.trim() || (sector ? name + ' · ' + sector : headlinePT(template)), cta: goal,
   description: $('briefDescription').value.trim(),
   ...contact, accent: $('briefColor').value
  });
@@ -280,3 +286,73 @@ $('siteBrief').addEventListener('submit', async event => {
  await openPreview(template, generated);
  await saveCurrentProject();
 });
+
+function updateSector() {
+ const custom = $('briefBusiness').value === 'custom';
+ $('sector').hidden = $('sector').labels[0].hidden = !custom;
+ $('sector').required = custom;
+ $('proposal').hidden = true;
+}
+$('briefBusiness').addEventListener('change', updateSector);
+$('anySector').onclick = () => {
+ $('briefCategory').value = 'websites';
+ listBriefBusinesses();
+ $('briefBusiness').value = 'custom';
+ updateSector();
+ $('sector').value = $('search').value.trim().slice(0,100);
+ $('sector').focus();
+};
+
+function assistantBrief() {
+ return {
+  sector: $('sector').hidden ? $('briefBusiness').selectedOptions[0].text : $('sector').value.trim(),
+  goal: briefGoals[$('briefGoal').value],
+  details: $('briefDescription').value.trim()
+ };
+}
+$('siteBrief').addEventListener('input', () => {
+ $('proposal').hidden = true;
+ $('aiStatus').textContent = '';
+});
+$('suggest').onclick = async () => {
+ const brief = assistantBrief();
+ const status = $('aiStatus');
+ if (!brief.sector) {
+  status.textContent = 'Informe seu ramo de atuação.';
+  return $('sector').focus();
+ }
+ $('suggest').disabled = true;
+ $('proposal').hidden = true;
+ status.textContent = 'Preparando uma sugestão…';
+ const local = ['localhost','127.0.0.1'].includes(location.hostname);
+ const configured = document.querySelector('meta[name=studio-api]').content;
+ const base = local ? location.protocol + '//' + location.hostname + ':9000' : configured;
+ try {
+  const response = await fetch(base + '/studio/suggest', {
+   method:'POST', headers:{'Content-Type':'application/json'},
+   body:JSON.stringify(brief), signal:AbortSignal.timeout(20000), redirect:'error'
+  });
+  if (response.status === 429) {
+   status.textContent = 'Aguarde um minuto antes de tentar novamente.';
+   return;
+  }
+  if (!response.ok) throw Error();
+  const {headline, description} = await response.json();
+  if (!headline || !description) throw Error();
+  status.textContent = '';
+  if (JSON.stringify(brief) !== JSON.stringify(assistantBrief())) return;
+  $('proposal').querySelector('strong').textContent = headline;
+  $('proposal').querySelector('p').textContent = description;
+  $('proposal').hidden = false;
+  $('acceptCopy').onclick = () => {
+   $('briefHeadline').value = headline;
+   $('briefDescription').value = description;
+   $('proposal').hidden = true;
+   status.textContent = 'Sugestão aplicada. Você pode editar os textos acima.';
+  };
+ } catch {
+  status.textContent = 'Gemini indisponível. Continue com seus textos ou use os do modelo.';
+ } finally {
+  $('suggest').disabled = false;
+ }
+};

@@ -90,10 +90,11 @@ function accentTextColor(hex) {
 }
 
 function templateHTML(x, options={}, language='pt', interactive=true){
- const pt=language==='pt',L=(a,b)=>pt?b:a,opts=options||{},originalName=pt?x.ptName:x.name;
- const name=opts.brand||originalName,headline=opts.headline||(pt?headlinePT(x):x.headline);
- const idx=x.nicheIndex,services=(nicheServices[x.cat]?.[idx]||posProducts[idx].map(p=>[p[0],p[1]] )).map(p=>p[pt?1:0]);
- const description=opts.description||(pt?`${services.slice(0,2).join(', ')} e ${services.at(-1).toLowerCase()}. Uma experiência pensada para facilitar seu dia.`:x.description);
+ const pt=language==='pt',L=(a,b)=>pt?b:a,opts=options||{},sector=['websites','landing'].includes(x.cat) && opts.sector,
+ originalName=sector || (pt?x.ptName:x.name);
+ const name=opts.brand||originalName,headline=opts.headline||sector||(pt?headlinePT(x):x.headline);
+ const idx=x.nicheIndex,services=sector ? sectorOffers.get(sector) || [sector, 'Atendimento personalizado', 'Orçamentos'] : (nicheServices[x.cat]?.[idx]||posProducts[idx].map(p=>[p[0],p[1]] )).map(p=>p[pt?1:0]);
+ const description=opts.description||(sector ? `Fale com a equipe de ${name} sobre ${sector}. Vamos entender o que você precisa e combinar os próximos passos.` : '')||(pt?`${services.slice(0,2).join(', ')} e ${services.at(-1).toLowerCase()}. Uma experiência pensada para facilitar seu dia.`:x.description);
  const accent=/^#[\da-f]{6}$/i.test(opts.accent)?opts.accent:x.accent,style=x.styleIndex;
  const email = contactEmail(opts.email);
  const whatsapp = whatsappLink(opts);
@@ -117,10 +118,10 @@ function templateHTML(x, options={}, language='pt', interactive=true){
  const signature=(idx*37+style*19+({websites:0,landing:11,saas:23,pos:31}[x.cat]||0))%360;
  const silhouette=['arch','stripe','frame','round','offset','column','mask','stack','cut','outline','tilt','pill','grid'][variant];
  const dark=style===3,bg=dark?'#101716':style===6?'#f4eade':style===4?'#edf5f7':variant===2?'#eef2f6':variant===4?'#f8f0ec':'#f6f7f2',ink=dark?'#edf4f0':'#16241e';
- const mainImage=templateImage(opts.image)||x.photo;
+ const mainImage=templateImage(opts.image)||(sector ? 'https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1000&q=82' : x.photo);
  const photo=`<img class="photo" src="${esc(mainImage)}" alt="${esc(opts.imageAlt||originalName)}" style="object-position:center ${Math.min(100,Math.max(0,Number(opts.imagePosition)||50))}%" loading="lazy">`;
  const button=contactAction(cta);
- const intro=`<div class="intro"><p class="kicker">${esc(name)} / ${styleNames[language][style]}</p><h1>${esc(headline)}</h1><p class="description">${esc(description)}</p>${button}</div>`;
+ const intro=`<div class="intro"><p class="kicker">${esc(sector || name)} / ${styleNames[language][style]}</p><h1>${esc(headline)}</h1><p class="description">${esc(description)}</p>${button}</div>`;
  const heads=[`<div class="hero split">${intro}${photo}</div>`,`<div class="hero editorial">${photo}${intro}<span class="edition">01 — ${L('THE COLLECTION','A COLEÇÃO')}</span></div>`,`<div class="hero poster">${intro}${photo}<div class="ticker">${services.map(esc).join(' · ')} ↗</div></div>`,`<div class="hero cinematic">${photo}${intro}</div>`,`<div class="hero centered">${intro}${photo}</div>`,`<div class="hero mosaic">${intro}<div class="mosaic-photo">${photo}<div class="note">${esc(services[0])}<br>↗</div></div></div>`,`<div class="hero warm">${photo}${intro}</div>`,`<div class="hero typographic">${intro}<div class="index-list">${services.map((v,i)=>`<p><small>0${i+1}</small> ${esc(v)} ↗</p>`).join('')}</div>${photo}</div>`];
  const cards=services.map((v,i)=>`<article class="service"><span class="ordinal">0${i+1}</span><h3>${esc(v)}</h3><p>${esc(L(`Explore our ${v.toLowerCase()} offering. Get in touch for availability and details.`,`Conheça nossa proposta de ${v.toLowerCase()}. Entre em contato para consultar detalhes e disponibilidade.`))}</p>${contactAction(L('Explore','Conhecer'),false)}</article>`).join('');
  const sections={
@@ -160,6 +161,7 @@ function templateHTML(x, options={}, language='pt', interactive=true){
  header .button{gap:12px}
  @media(max-width:860px){header{gap:12px}header nav{gap:10px}header .button{padding:12px 14px;max-width:56%}}
  @media(max-width:480px){.contact-actions .button{width:100%;gap:8px;padding:14px}.contact-actions{align-items:stretch}}
+ ${composition(x, variant, style)}
  </style></head><body data-layout="${x.layout}" data-category="${x.cat}" data-niche="${variant}" data-silhouette="${silhouette}" data-template="${x.id}" style="--signature:hsl(${signature} 34% ${dark?'32%':'86%'});--angle:${(idx%5)-2}deg"><div class="wrap"><header><a class="brand" href="#">${esc(name)}</a><nav>${navItems}</nav>${button}</header><main>${bodyContent}</main><footer><span>© ${new Date().getFullYear()} ${esc(name)}</span><a href="#">${L('Back to top','Voltar ao início')} ↑</a></footer></div></body></html>`;
 }
 function scriptTag(source){return '<script>'+source+'<'+ '/script>';}
@@ -177,3 +179,40 @@ function dashboardModule(x,pt,services,interactive){
 }
 function templateImage(v){if(typeof v!=='string'||v.length>6500000)return '';if(/^data:image\/(png|jpeg|webp);base64,[A-Za-z\d+/=]+$/.test(v))return v;try{const u=new URL(v);return u.protocol==='https:'&&!u.username&&!u.password?u.href:''}catch{return ''}}
 function customBlock(b,pt,contactAction){const title=esc(b.title||({text:pt?'Sua história':'Your story',gallery:pt?'Galeria':'Gallery',cta:pt?'Vamos conversar':'Let’s talk'}[b.type]||'')),body=esc(b.text||'');if(b.type==='gallery')return `<section class="section" id="gallery"><h2>${title}</h2><p class="description block-text">${body}</p><div class="block-gallery">${(b.items||[]).slice(0,12).map(i=>`<figure>${templateImage(i.image)?`<img src="${esc(templateImage(i.image))}" alt="${esc(i.alt||i.title)}" loading="lazy">`:''}<figcaption><h3>${esc(i.title)}</h3><p>${esc(i.text)}</p></figcaption></figure>`).join('')}</div></section>`;return `<section class="section ${b.type==='cta'?'contact':''}" id="${b.type==='cta'?'cta':'text'}"><h2>${title}</h2><p class="description block-text">${body}</p>${b.type==='cta'?contactAction(pt?'Entre em contato':'Get in touch'):''}</section>`}
+// Grid areas keep the reading order intact while varying the visual hierarchy.
+const serviceLayouts = [
+ ['1fr 1fr', '"a b" "a c"'],
+ ['1fr', '"a" "b" "c"'],
+ ['1fr 1fr', '"a a" "b c"'],
+ ['2fr 3fr 2fr', '"a b c"'],
+ ['1fr 1fr', '"a b" "c c"'],
+ ['1fr 1fr', '"a c" "b c"'],
+ ['3fr 2fr 2fr', '"a b c"'],
+ ['1fr 2fr', '"a b" "c c"'],
+ ['1fr 1fr 1fr', '"a b b" "a c c"'],
+ ['1fr 1fr 1fr', '"a a b" "c c b"'],
+ ['2fr 2fr 3fr', '"a b c"'],
+ ['1fr 1fr 1fr', '"a a a" "b c c"'],
+ ['1fr 1fr 1fr', '"a a b" "c c c"']
+];
+function composition(x, variant, style) {
+ const [columns, areas] = serviceLayouts[variant];
+ const rhythm = ['0','1.5em','3em','0.5em','2em','0','1em','0'][style];
+ const treatment = {
+  websites: 'border-block-start:4px solid var(--signature)',
+  landing: 'background:var(--signature);border:0',
+  saas: 'border-inline-start:5px solid var(--signature);border-radius:0',
+  pos: 'border:2px dashed currentColor;box-shadow:none'
+ }[x.cat];
+ return `
+ .service,.plan,.intro{min-width:0;overflow-wrap:anywhere}
+ #services .service{border-radius:${rhythm};${treatment}}
+ @media screen and (min-width:860px){
+   body[data-niche] #services .service-grid{grid-template-columns:${columns};grid-template-areas:${areas}}
+   #services .service:nth-child(1){grid-area:a}
+   #services .service:nth-child(2){grid-area:b;transform:none}
+   #services .service:nth-child(3){grid-area:c}
+   #services .service{display:flex;flex-direction:column;justify-content:center}
+   #services h3{font-size:clamp(20px,${variant===1?'3.5':'2.1'}vw,48px);line-height:1.1}
+ }`;
+}

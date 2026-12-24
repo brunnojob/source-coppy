@@ -11,7 +11,7 @@ function normalizeBlock(b){if(!b||!types.includes(b.type))throw Error('Invalid b
 function defaultBlocks(x){return (x.sectionOrder || ['hero',...(['pos','saas'].includes(x.cat)?['business']:[]),...orders[x.styleIndex],'contact']).map(type=>({id:type,type,hidden:false,title:'',text:'',image:'',alt:'',items:[]}))}
 function options(raw={}) {
  const o={};
- const limits={brand:200, headline:200, description:600, email:200, cta:200,
+ const limits={sector:100, brand:200, headline:200, description:600, email:200, cta:200,
   imageAlt:200, seoTitle:200, whatsapp:32, whatsappMessage:500};
  for(const [key,max] of Object.entries(limits)) {
   if(typeof raw[key]==='string')o[key]=text(raw[key],max);
